@@ -30,6 +30,9 @@ public abstract class AbstractFaceBeautyDataFactory {
     public abstract ArrayList<FaceBeautyBean> getShapeBeauty();
 
 
+    /*美型脸型子项数据*/
+    public abstract ArrayList<FaceBeautyBean> shapeBeautySubItem();
+
     /**
      * 滤镜底部菜单数据
      *
@@ -97,6 +100,26 @@ public abstract class AbstractFaceBeautyDataFactory {
      * @param value Double
      */
     public abstract void updateParamIntensity(String key, double value);
+
+    /**
+     * 获取one hot的脸型
+     */
+    public abstract String getCurrentOneHotFaceShape();
+
+    /**
+     * 设置当前one hot的脸型
+     */
+    public abstract void setCurrentOneHotFaceShape(String faceShape);
+
+    /**
+     * 设置当前脸型的UI值
+     */
+    public abstract void setCurrentFaceShapeUIValue(HashMap<String, Double> hashMap);
+
+    /**
+     * 获取当前脸型的UI值
+     */
+    public abstract HashMap<String, Double> getCurrentFaceShapeUIValue();
 
 
     /**

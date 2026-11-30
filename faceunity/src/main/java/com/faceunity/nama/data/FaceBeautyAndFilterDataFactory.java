@@ -89,6 +89,16 @@ public class FaceBeautyAndFilterDataFactory extends AbstractFaceBeautyDataFactor
         return FaceBeautySource.buildShapeParams();
     }
 
+    /**
+     * 获取美型参数列表
+     *
+     * @return
+     */
+    @Override
+    public ArrayList<FaceBeautyBean> shapeBeautySubItem() {
+        return FaceBeautySource.buildFaceShapeSubItemParams();
+    }
+
 
     /**
      * 获取美肤、美型扩展参数
@@ -182,6 +192,29 @@ public class FaceBeautyAndFilterDataFactory extends AbstractFaceBeautyDataFactor
     }
 
     @Override
+    public String getCurrentOneHotFaceShape() {
+        return CurrentFaceShapeUIValue.currentFaceShape == null ? FaceBeautyParam.CHEEK_THINNING_INTENSITY : CurrentFaceShapeUIValue.currentFaceShape;
+    }
+
+    @Override
+    public void setCurrentOneHotFaceShape(String faceShape) {
+        CurrentFaceShapeUIValue.currentFaceShape = faceShape;
+    }
+
+    /**
+     * 设置当前脸型的UI值
+     */
+    public void setCurrentFaceShapeUIValue(HashMap<String, Double> hashMap) {
+        CurrentFaceShapeUIValue.currentFaceShapeValue.clear();
+        CurrentFaceShapeUIValue.currentFaceShapeValue.putAll(hashMap);
+    }
+
+    @Override
+    public HashMap<String, Double> getCurrentFaceShapeUIValue() {
+        return CurrentFaceShapeUIValue.currentFaceShapeValue;
+    }
+
+    @Override
     public int getParamRelevanceSelectedType(@NonNull String key) {
         if (faceBeautyRelevanceGetMapping != null && faceBeautyRelevanceGetMapping.containsKey(key)) {
             return faceBeautyRelevanceGetMapping.get(key).getValue() ? 1 : 0;
@@ -270,6 +303,11 @@ public class FaceBeautyAndFilterDataFactory extends AbstractFaceBeautyDataFactor
         put(FaceBeautyParam.EYE_OUTTER_INTENSITY, defaultFaceBeauty::setEyeOutterIntensity);
         put(FaceBeautyParam.MOUTH_WIDTH_INTENSITY, defaultFaceBeauty::setMouthWidthIntensity);
         put(FaceBeautyParam.NOSE_ALAR_INTENSITY, defaultFaceBeauty::setNoseAlarIntensity);
+        put(FaceBeautyParam.CHEEK_NOSE_BRIDGE_INTENSITY, defaultFaceBeauty::setNoseBridgeIntensity);
+        put(FaceBeautyParam.CHEEK_NOSE_INTENSITY, defaultFaceBeauty::setNoseTipsIntensity);
+        put(FaceBeautyParam.CHEEK_FACE_OVAL_INTENSITY, defaultFaceBeauty::setCheekOvalIntensity);
+        put(FaceBeautyParam.CHEEK_LIP_POUT, defaultFaceBeauty::setLipPoutIntensity);
+
     }};
 
     /*模型映射获取模型值*/
@@ -323,6 +361,11 @@ public class FaceBeautyAndFilterDataFactory extends AbstractFaceBeautyDataFactor
             put(FaceBeautyParam.EYE_OUTTER_INTENSITY, defaultFaceBeauty::getEyeOutterIntensity);
             put(FaceBeautyParam.MOUTH_WIDTH_INTENSITY, defaultFaceBeauty::getMouthWidthIntensity);
             put(FaceBeautyParam.NOSE_ALAR_INTENSITY, defaultFaceBeauty::getNoseAlarIntensity);
+            put(FaceBeautyParam.CHEEK_NOSE_BRIDGE_INTENSITY, defaultFaceBeauty::getNoseBridgeIntensity);
+            put(FaceBeautyParam.CHEEK_NOSE_INTENSITY, defaultFaceBeauty::getNoseTipsIntensity);
+            put(FaceBeautyParam.CHEEK_FACE_OVAL_INTENSITY, defaultFaceBeauty::getCheekOvalIntensity);
+            put(FaceBeautyParam.CHEEK_LIP_POUT, defaultFaceBeauty::getLipPoutIntensity);
+
         }
     };
 
@@ -345,5 +388,15 @@ public class FaceBeautyAndFilterDataFactory extends AbstractFaceBeautyDataFactor
      */
     public void bindCurrentRenderer() {
         mFURenderKit.setFaceBeauty(defaultFaceBeauty);
+    }
+
+    /**
+     * 用于记录当前脸型的UI值 -> 用于用户下次点入的时候恢复
+     */
+    static class CurrentFaceShapeUIValue {
+        /* 当前生效的脸型 */
+        public static String currentFaceShape = FaceBeautyParam.CHEEK_THINNING_INTENSITY;
+        /* 当前脸型的UI值 */
+        public static HashMap<String, Double> currentFaceShapeValue = new HashMap<>();
     }
 }
