@@ -26,6 +26,7 @@ import com.faceunity.nama.seekbar.DiscreteSeekBar;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Objects;
 
 /**
  * DESC：
@@ -34,11 +35,14 @@ import java.util.HashMap;
 public class FaceBeautyShapeControlView extends BaseControlView {
     private AbstractFaceBeautyDataFactory mDataFactory;
 
-    /*  美型 */
+    /* 美型 */
     private HashMap<String, ModelAttributeData> mModelAttributeRange;
     private ArrayList<FaceBeautyBean> mShapeBeauty;
+    private ArrayList<FaceBeautyBean> mShapeBeautySubItem;
     private int mShapeIndex = -1;
     private BaseListAdapter<FaceBeautyBean> mBeautyAdapter;
+    private boolean mIsOnBeautyShapeMain = true;
+    private HashMap<String, Double> mSubItemUIValueCache = new HashMap<>();
 
     private RecyclerView recyclerView;
     private DiscreteSeekBar discreteSeekBar;
@@ -62,7 +66,6 @@ public class FaceBeautyShapeControlView extends BaseControlView {
         init();
     }
 
-
     /**
      * 给控制绑定FaceBeautyController，数据工厂
      *
@@ -72,6 +75,8 @@ public class FaceBeautyShapeControlView extends BaseControlView {
         mDataFactory = dataFactory;
         mModelAttributeRange = dataFactory.getModelAttributeRange();
         mShapeBeauty = dataFactory.getShapeBeauty();
+        mShapeBeautySubItem = dataFactory.shapeBeautySubItem();
+        mSubItemUIValueCache = mDataFactory.getCurrentFaceShapeUIValue();
         mBeautyAdapter.setData(mShapeBeauty);
         recyclerView.setAdapter(mBeautyAdapter);
         if (mShapeIndex > 0) {
@@ -83,7 +88,6 @@ public class FaceBeautyShapeControlView extends BaseControlView {
         } else {
             discreteSeekBar.setVisibility(INVISIBLE);
         }
-
         setRecoverEnable(checkFaceShapeChanged());
     }
 
@@ -114,13 +118,37 @@ public class FaceBeautyShapeControlView extends BaseControlView {
                 helper.setText(R.id.tv_control, data.getDesRes());
                 double value = mDataFactory.getParamIntensity(data.getKey());
                 double stand = mModelAttributeRange.get(data.getKey()).getStandV();
-                if (DecimalUtils.doubleEquals(value, stand)) {
-                    helper.setImageResource(R.id.iv_control, data.getCloseRes());
-                } else {
-                    helper.setImageResource(R.id.iv_control, data.getOpenRes());
-                }
-                helper.itemView.setSelected(mShapeIndex == position);
 
+                if (data.getButtonType() == FaceBeautyBean.ButtonType.BACK_BUTTON) {
+                    helper.setImageResource(R.id.iv_control, data.getCloseRes());
+                } else if (data.getButtonType() == FaceBeautyBean.ButtonType.SUB_ITEM_BUTTON) {
+                    boolean choose = false;
+                    for (Double v : mSubItemUIValueCache.values()) {
+                        if (v > 0) {
+                            choose = true;
+                            break;
+                        }
+                    }
+                    if (!choose) {
+                        for (FaceBeautyBean sub : mShapeBeautySubItem) {
+                            if (sub.getButtonType() == FaceBeautyBean.ButtonType.NORMAL_BUTTON) {
+                                if (mDataFactory.getParamIntensity(sub.getKey()) > 0) {
+                                    choose = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    helper.setImageResource(R.id.iv_control, choose ? data.getOpenRes() : data.getCloseRes());
+                } else {
+                    if (DecimalUtils.doubleEquals(value, stand)) {
+                        helper.setImageResource(R.id.iv_control, data.getCloseRes());
+                    } else {
+                        helper.setImageResource(R.id.iv_control, data.getOpenRes());
+                    }
+                }
+
+                helper.itemView.setSelected(mShapeIndex == position);
                 ImageView ivControl = helper.getView(R.id.iv_control);
                 if (!data.isCanUseFunction()) {
                     ivControl.setImageAlpha(154);
@@ -139,15 +167,72 @@ public class FaceBeautyShapeControlView extends BaseControlView {
                     return;
                 }
                 changeAdapterSelected(mBeautyAdapter, mShapeIndex, position);
-                mShapeIndex = position;
-                double value = mDataFactory.getParamIntensity(data.getKey());
-                double stand = mModelAttributeRange.get(data.getKey()).getStandV();
-                double maxRange = mModelAttributeRange.get(data.getKey()).getMaxRange();
-                seekToSeekBar(value, stand, maxRange);
+//                mShapeIndex = position;
+
+                if (data.getButtonType() == FaceBeautyBean.ButtonType.BACK_BUTTON) {
+                    // 返回主列表
+                    mBeautyAdapter.setData(mShapeBeauty);
+                    discreteSeekBar.setVisibility(INVISIBLE);
+                    changeAdapterSelected(mBeautyAdapter, mShapeIndex, -1);
+                    mShapeIndex = -1;
+                    mIsOnBeautyShapeMain = true;
+                } else if (data.getButtonType() == FaceBeautyBean.ButtonType.SUB_ITEM_BUTTON) {
+                    // 进入子项列表
+                    for (int i = 0; i < mShapeBeautySubItem.size(); i++) {
+                        if (Objects.equals(mDataFactory.getCurrentOneHotFaceShape(), mShapeBeautySubItem.get(i).getKey())) {
+                            mShapeIndex = i;
+                            break;
+                        }
+                    }
+                    mBeautyAdapter.setData(mShapeBeautySubItem);
+                    mIsOnBeautyShapeMain = false;
+                    if (mShapeBeautySubItem.size() >= 1) {
+                        discreteSeekBar.setVisibility(VISIBLE);
+                        FaceBeautyBean subBean = mShapeBeautySubItem.get(mShapeIndex);
+                        if (subBean.getButtonType() == FaceBeautyBean.ButtonType.NORMAL_BUTTON) {
+                            double value = 0.0;
+                            for (int i = 0; i < mShapeBeautySubItem.size(); i++) {
+                                if (Objects.equals(mDataFactory.getCurrentOneHotFaceShape(), mShapeBeautySubItem.get(i).getKey())) {
+                                    value = mDataFactory.getParamIntensity(subBean.getKey());
+                                    break;
+                                }
+                            }
+                            double stand = mModelAttributeRange.get(subBean.getKey()).getStandV();
+                            double maxRange = mModelAttributeRange.get(subBean.getKey()).getMaxRange();
+                            seekToSeekBar(value, stand, maxRange);
+                        }
+                    }
+                } else {
+                    // 普通按钮
+                    discreteSeekBar.setVisibility(VISIBLE);
+                    changeAdapterSelected(mBeautyAdapter, mShapeIndex, position);
+                    double value;
+                    if (mIsOnBeautyShapeMain) {
+                        value = mDataFactory.getParamIntensity(data.getKey());
+                    } else {
+                        // 子项 one hot 互斥
+                        value = 0.0;
+                        if (mShapeIndex >= 0) {
+                            FaceBeautyBean beforeData = mBeautyAdapter.getData(mShapeIndex);
+                            if (beforeData.getButtonType() == FaceBeautyBean.ButtonType.NORMAL_BUTTON) {
+//                                mSubItemUIValueCache.put(beforeData.getKey(), mDataFactory.getParamIntensity(beforeData.getKey()));
+                                mSubItemUIValueCache.put(beforeData.getKey(), 0.0);
+                                mDataFactory.updateParamIntensity(beforeData.getKey(), 0.0);
+                            }
+                        }
+                        mDataFactory.setCurrentOneHotFaceShape(data.getKey());
+                        mBeautyAdapter.notifyItemChanged(mShapeIndex);
+                        mBeautyAdapter.notifyItemChanged(position);
+                    }
+                    double stand = mModelAttributeRange.get(data.getKey()).getStandV();
+                    double maxRange = mModelAttributeRange.get(data.getKey()).getMaxRange();
+                    seekToSeekBar(value, stand, maxRange);
+                    mShapeIndex = position;
+                }
+                setRecoverEnable(checkFaceShapeChanged());
             }
         }, R.layout.list_item_control_title_image_circle);
     }
-
 
     /**
      * 绑定监听事件
@@ -164,7 +249,6 @@ public class FaceBeautyShapeControlView extends BaseControlView {
         switchCompat.setOnCheckedChangeListener((buttonView, isChecked) -> mDataFactory.enableFaceBeauty(isChecked));
     }
 
-
     /**
      * 滚动条绑定事件
      */
@@ -176,7 +260,11 @@ public class FaceBeautyShapeControlView extends BaseControlView {
                     return;
                 }
                 double valueF = 1.0 * (value - seekBar.getMin()) / 100;
-                FaceBeautyBean bean = mShapeBeauty.get(mShapeIndex);
+                if (mShapeIndex < 0) return;
+                FaceBeautyBean bean = mBeautyAdapter.getData(mShapeIndex);
+                if (bean.getButtonType() != FaceBeautyBean.ButtonType.NORMAL_BUTTON) {
+                    return;
+                }
                 double range = mModelAttributeRange.get(bean.getKey()).getMaxRange();
                 double res = valueF * range;
                 double intensity = mDataFactory.getParamIntensity(bean.getKey());
@@ -248,16 +336,23 @@ public class FaceBeautyShapeControlView extends BaseControlView {
      * @return Boolean
      */
     private boolean checkFaceShapeChanged() {
-        if (mShapeBeauty.size() > mShapeIndex && mShapeIndex >= 0) {
-            FaceBeautyBean bean = mShapeBeauty.get(mShapeIndex);
+        return checkFaceShapeChanged(mShapeBeauty) || checkFaceShapeChanged(mShapeBeautySubItem);
+    }
+
+    private boolean checkFaceShapeChanged(ArrayList<FaceBeautyBean> shapeBeauty) {
+        if (shapeBeauty == null || shapeBeauty.isEmpty()) return false;
+        if (shapeBeauty.size() > mShapeIndex && mShapeIndex >= 0) {
+            FaceBeautyBean bean = shapeBeauty.get(mShapeIndex);
             double value = mDataFactory.getParamIntensity(bean.getKey());
             double defaultV = mModelAttributeRange.get(bean.getKey()).getDefaultV();
             if (!DecimalUtils.doubleEquals(value, defaultV)) {
                 return true;
             }
-            for (FaceBeautyBean beautyBean : mShapeBeauty) {
-                value = mDataFactory.getParamIntensity(beautyBean.getKey());
-                defaultV = mModelAttributeRange.get(beautyBean.getKey()).getDefaultV();
+        }
+        for (FaceBeautyBean beautyBean : shapeBeauty) {
+            if (beautyBean.getButtonType() == FaceBeautyBean.ButtonType.NORMAL_BUTTON) {
+                double value = mDataFactory.getParamIntensity(beautyBean.getKey());
+                double defaultV = mModelAttributeRange.get(beautyBean.getKey()).getDefaultV();
                 if (!DecimalUtils.doubleEquals(value, defaultV)) {
                     return true;
                 }
@@ -270,26 +365,31 @@ public class FaceBeautyShapeControlView extends BaseControlView {
      * 还原 美型、美肤数据
      */
     private void recoverData() {
-        recoverData(mShapeBeauty, mShapeIndex);
-    }
+        // 还原主项+子项
+        recoverData(mShapeBeauty);
+        recoverData(mShapeBeautySubItem);
 
-    /**
-     * 重置数据
-     *
-     * @param beautyBeans
-     * @param currentIndex
-     */
-    private void recoverData(ArrayList<FaceBeautyBean> beautyBeans, int currentIndex) {
-        for (FaceBeautyBean bean : beautyBeans) {
-            double intensity = mModelAttributeRange.get(bean.getKey()).getDefaultV();
-            mDataFactory.updateParamIntensity(bean.getKey(), intensity);
+        if (mShapeIndex > 0) {
+            FaceBeautyBean data = mBeautyAdapter.getData(mShapeIndex);
+            if (data.getButtonType() == FaceBeautyBean.ButtonType.NORMAL_BUTTON) {
+                double value = mDataFactory.getParamIntensity(data.getKey());
+                double stand = mModelAttributeRange.get(data.getKey()).getStandV();
+                double maxRange = mModelAttributeRange.get(data.getKey()).getMaxRange();
+                seekToSeekBar(value, stand, maxRange);
+            }
         }
-        FaceBeautyBean data = beautyBeans.get(currentIndex);
-        double value = mDataFactory.getParamIntensity(data.getKey());
-        double stand = mModelAttributeRange.get(data.getKey()).getStandV();
-        double maxRange = mModelAttributeRange.get(data.getKey()).getMaxRange();
-        seekToSeekBar(value, stand, maxRange);
+        mSubItemUIValueCache.clear();
         mBeautyAdapter.notifyDataSetChanged();
         setRecoverEnable(false);
+    }
+
+    private void recoverData(ArrayList<FaceBeautyBean> beautyBeans) {
+        if (beautyBeans == null) return;
+        for (FaceBeautyBean bean : beautyBeans) {
+            if (bean.getButtonType() == FaceBeautyBean.ButtonType.NORMAL_BUTTON) {
+                double intensity = mModelAttributeRange.get(bean.getKey()).getDefaultV();
+                mDataFactory.updateParamIntensity(bean.getKey(), intensity);
+            }
+        }
     }
 }

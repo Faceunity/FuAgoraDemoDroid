@@ -104,7 +104,8 @@ public class FaceBeautySource {
         //磨皮
         params.add(new FaceBeautyBean(
                         FaceBeautyParam.BLUR_INTENSITY, R.string.beauty_box_heavy_blur_fine,
-                        R.drawable.icon_beauty_skin_buffing_close_selector, R.drawable.icon_beauty_skin_buffing_open_selector
+                        R.drawable.icon_beauty_skin_buffing_close_selector, R.drawable.icon_beauty_skin_buffing_open_selector,
+                        FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
                 )
         );
         // 全身磨皮
@@ -204,14 +205,53 @@ public class FaceBeautySource {
      */
     public static ArrayList<FaceBeautyBean> buildShapeParams() {
         ArrayList<FaceBeautyBean> params = new ArrayList<>();
-
-        //瘦脸
+//        params.add(
+//                new FaceBeautyBean(
+//                        "", R.string.avatar_face_face,
+//                        R.drawable.icon_beauty_shape_face_shape_close_selector, R.drawable.icon_beauty_shape_face_shape_open_selector, FaceBeautyBean.ButtonType.SUB_ITEM_BUTTON
+//                )
+//        );
         params.add(
                 new FaceBeautyBean(
-                        FaceBeautyParam.CHEEK_THINNING_INTENSITY, R.string.beauty_box_cheek_thinning,
-                        R.drawable.icon_beauty_shape_face_cheekthin_close_selector, R.drawable.icon_beauty_shape_face_cheekthin_open_selector
+                        "key_sub", R.string.beauty_box_cheek_thinning,
+                        R.drawable.icon_beauty_shape_face_cheekthin_close_selector,
+                        R.drawable.icon_beauty_shape_face_cheekthin_open_selector,
+                        FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE,
+                        FaceBeautyBean.ButtonType.SUB_ITEM_BUTTON
                 )
         );
+
+//        //瘦脸
+//        params.add(
+//                new FaceBeautyBean(
+//                        FaceBeautyParam.CHEEK_THINNING_INTENSITY, R.string.beauty_box_cheek_thinning,
+//                        R.drawable.icon_beauty_shape_face_cheekthin_close_selector, R.drawable.icon_beauty_shape_face_cheekthin_open_selector
+//                )
+//        );
+//
+//        //长脸
+//        params.add(
+//                new FaceBeautyBean(
+//                        FaceBeautyParam.CHEEK_LONG_INTENSITY, R.string.beauty_box_cheek_long_face,
+//                        R.drawable.icon_beauty_shape_face_long_close_selector, R.drawable.icon_beauty_shape_face_long_open_selector
+//                )
+//        );
+//
+//        //圆脸
+//        params.add(
+//                new FaceBeautyBean(
+//                        FaceBeautyParam.CHEEK_CIRCLE_INTENSITY, R.string.beauty_box_cheek_round_face,
+//                        R.drawable.icon_beauty_shape_face_round_close_selector, R.drawable.icon_beauty_shape_face_round_open_selector
+//                )
+//        );
+//
+//        // 鹅蛋脸
+//        params.add(
+//                new FaceBeautyBean(
+//                        FaceBeautyParam.CHEEK_FACE_OVAL_INTENSITY, R.string.beauty_box_cheek_round_face_oval,
+//                        R.drawable.icon_beauty_shape_face_oval_selector, R.drawable.icon_beauty_shape_face_oval_open_selector
+//                )
+//        );
 
         //V脸
         params.add(
@@ -221,6 +261,24 @@ public class FaceBeautySource {
                         FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
                 )
         );
+
+//        // 眼尾提升
+//        params.add(
+//                new FaceBeautyBean(
+//                        FaceBeautyParam.CHEEK_V_EYE_TAIL_INTENSITY, R.string.beauty_box_cheek_v_eye_tail,
+//                        R.drawable.icon_beauty_shape_eye_tail_close_selector, R.drawable.icon_beauty_shape_eye_tail_open_selector,
+//                        DemoConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
+//                )
+//        );
+
+//        // V下巴
+//        params.add(
+//                new FaceBeautyBean(
+//                        FaceBeautyParam.CHEEK_V_CHIN_INTENSITY, R.string.beauty_box_cheek_v_chin,
+//                        R.drawable.icon_beauty_shape_face_v_chin_selector, R.drawable.icon_beauty_shape_face_v_chin_open_selector,
+//                        DemoConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
+//                )
+//        );
 
         //窄脸
         params.add(
@@ -258,6 +316,15 @@ public class FaceBeautySource {
                 )
         );
 
+        // 提拉
+        params.add(
+                new FaceBeautyBean(
+                        FaceBeautyParam.INTENSITY_FACE_LIFT_INTENSITY, R.string.beauty_box_face_lift,
+                        R.drawable.icon_beauty_shape_face_lift_close_selector, R.drawable.icon_beauty_shape_face_lift_open_selector,
+                        FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
+                )
+        );
+
         //瘦颧骨
         params.add(
                 new FaceBeautyBean(
@@ -276,20 +343,12 @@ public class FaceBeautySource {
                 )
         );
 
-        //        // 面部提拉
-//        params.add(
-//                new FaceBeautyBean(
-//                        FaceBeautyParam.INTENSITY_FACE_LIFT_INTENSITY, R.string.beauty_box_face_lift,
-//                        R.drawable.icon_beauty_shape_face_lift_close_selector, R.drawable.icon_beauty_shape_face_lift_open_selector,
-//                        DemoConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
-//                )
-//        );
-
         //大眼
         params.add(
                 new FaceBeautyBean(
                         FaceBeautyParam.EYE_ENLARGING_INTENSITY, R.string.beauty_box_eye_enlarge,
-                        R.drawable.icon_beauty_shape_enlarge_eye_close_selector, R.drawable.icon_beauty_shape_enlarge_eye_open_selector
+                        R.drawable.icon_beauty_shape_enlarge_eye_close_selector, R.drawable.icon_beauty_shape_enlarge_eye_open_selector,
+                        FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
                 )
         );
 
@@ -333,7 +392,26 @@ public class FaceBeautySource {
         params.add(
                 new FaceBeautyBean(
                         FaceBeautyParam.NOSE_INTENSITY, R.string.beauty_box_intensity_nose,
-                        R.drawable.icon_beauty_shape_thin_nose_close_selector, R.drawable.icon_beauty_shape_thin_nose_open_selector
+                        R.drawable.icon_beauty_shape_thin_nose_close_selector, R.drawable.icon_beauty_shape_thin_nose_open_selector,
+                        FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
+                )
+        );
+
+        // 鼻梁
+        params.add(
+                new FaceBeautyBean(
+                        FaceBeautyParam.CHEEK_NOSE_BRIDGE_INTENSITY, R.string.beauty_box_intensity_nose_bridge,
+                        R.drawable.icon_beauty_shape_nose_bridge_selector, R.drawable.icon_beauty_nose_bridge_open_selector,
+                        FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
+                )
+        );
+
+        // 鼻尖
+        params.add(
+                new FaceBeautyBean(
+                        FaceBeautyParam.CHEEK_NOSE_INTENSITY, R.string.beauty_box_intensity_nose_tips,
+                        R.drawable.icon_beauty_shape_nose_tips_selector, R.drawable.icon_beauty_nose_tips_open_selector,
+                        FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
                 )
         );
 
@@ -355,21 +433,30 @@ public class FaceBeautySource {
                 )
         );
 
-        //        // 嘴巴宽度
-//        params.add(
-//                new FaceBeautyBean(
-//                        FaceBeautyParam.MOUTH_WIDTH_INTENSITY, R.string.beauty_box_intensity_mouth_width,
-//                        R.drawable.icon_beauty_shape_mouth_width_close_selector, R.drawable.icon_beauty_shape_mouth_width_open_selector,
-//                        DemoConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
-//                )
-//        );
-
         //嘴唇厚度
         params.add(
                 new FaceBeautyBean(
                         FaceBeautyParam.INTENSITY_LIP_THICK, R.string.beauty_lip_thick,
                         R.drawable.icon_beauty_shape_lip_thick_close_selector, R.drawable.icon_beauty_shape_lip_thick_open_selector,
                         FUConfig.DEVICE_LEVEL > FuDeviceUtils.DEVICE_LEVEL_ONE)
+        );
+
+        // 嘴宽
+        params.add(
+                new FaceBeautyBean(
+                        FaceBeautyParam.MOUTH_WIDTH_INTENSITY, R.string.beauty_box_intensity_mouth_width,
+                        R.drawable.icon_beauty_shape_mouth_width_close_selector, R.drawable.icon_beauty_shape_mouth_width_open_selector,
+                        FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE
+                )
+        );
+
+        // 嘟嘟唇
+        params.add(
+                new FaceBeautyBean(
+                        FaceBeautyParam.CHEEK_LIP_POUT, R.string.beauty_box_cheek_lip_pout,
+                        R.drawable.icon_beauty_shape_lip_pout_close_selector, R.drawable.icon_beauty_shape_lip_pout_open_selector,
+                        FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_THREE
+                )
         );
 
         //眼睛位置
@@ -480,6 +567,67 @@ public class FaceBeautySource {
     }
 
     /**
+     * 加载脸型子项
+     *
+     * @return ArrayList<FaceBeautyBean>
+     */
+    public static ArrayList<FaceBeautyBean> buildFaceShapeSubItemParams() {
+        return buildSubItemParams(FaceBeautyParam.FACE_SHAPE);
+    }
+
+    public static ArrayList<FaceBeautyBean> buildSubItemParams(String key) {
+        ArrayList<FaceBeautyBean> params = new ArrayList<>();
+        if (key != null && !key.isEmpty()) {
+            if (key.equals(FaceBeautyParam.FACE_SHAPE)) {
+                //返回
+                params.add(
+                        new FaceBeautyBean(
+                                "sub_back", R.string.back,
+                                R.mipmap.icon_beauty_back,
+                                R.mipmap.icon_beauty_back,
+                                FUConfig.DEVICE_LEVEL >= FuDeviceUtils.DEVICE_LEVEL_ONE,
+                                FaceBeautyBean.ButtonType.BACK_BUTTON
+                        )
+                );
+
+                // 自然 -> 分子集之前的瘦脸
+                params.add(
+                        new FaceBeautyBean(
+                                FaceBeautyParam.CHEEK_THINNING_INTENSITY, R.string.beauty_box_cheek_natural,
+                                R.drawable.icon_beauty_shape_face_natural_close_selector, R.drawable.icon_beauty_shape_face_natural_open_selector
+                        )
+                );
+
+                // 长脸
+                params.add(
+                        new FaceBeautyBean(
+                                FaceBeautyParam.CHEEK_LONG_INTENSITY, R.string.beauty_box_cheek_long_face,
+                                R.drawable.icon_beauty_shape_face_long_close_selector, R.drawable.icon_beauty_shape_face_long_open_selector
+                        )
+                );
+
+                // 圆脸
+                params.add(
+                        new FaceBeautyBean(
+                                FaceBeautyParam.CHEEK_CIRCLE_INTENSITY, R.string.beauty_box_cheek_round_face,
+                                R.drawable.icon_beauty_shape_face_round_close_selector, R.drawable.icon_beauty_shape_face_round_open_selector
+                        )
+                );
+
+                // 鹅蛋脸
+                params.add(
+                        new FaceBeautyBean(
+                                FaceBeautyParam.CHEEK_FACE_OVAL_INTENSITY, R.string.beauty_box_cheek_round_face_oval,
+                                R.drawable.icon_beauty_shape_face_oval_selector, R.drawable.icon_beauty_shape_face_oval_open_selector
+                        )
+                );
+            }
+        }
+
+        return params;
+    }
+
+    /**
      * 初始化参数扩展列表
      *
      * @return HashMap<String, ModelAttributeData>
@@ -524,18 +672,31 @@ public class FaceBeautySource {
         /*美型*/
         params.put(FaceBeautyParam.FACE_SHAPE_INTENSITY, new ModelAttributeData(1.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_THINNING_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put("sub_back", new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put("key_sub", new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_LIP_POUT, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_LONG_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_CIRCLE_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_FACE_OVAL_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_V_INTENSITY, new ModelAttributeData(0.5, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_V_EYE_TAIL_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_V_CHIN_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_NARROW_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_SHORT_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_SMALL_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.INTENSITY_CHEEKBONES_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.INTENSITY_LOW_JAW_INTENSITY, new ModelAttributeData(0.1, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.INTENSITY_FACE_LIFT_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.INTENSITY_SMALL_HEAD_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.EYE_ENLARGING_INTENSITY, new ModelAttributeData(0.4, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.EYE_CIRCLE_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHIN_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.EYE_PUPIL_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_NOSE_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_NOSE_BRIDGE_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.EYE_OUTTER_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.MOUTH_WIDTH_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.NOSE_ALAR_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.FOREHEAD_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.NOSE_INTENSITY, new ModelAttributeData(0.5, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.MOUTH_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
@@ -551,11 +712,6 @@ public class FaceBeautySource {
         params.put(FaceBeautyParam.INTENSITY_EYE_HEIGHT, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.INTENSITY_BROW_THICK, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.INTENSITY_LIP_THICK, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
-        params.put(FaceBeautyParam.INTENSITY_FACE_LIFT_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
-        params.put(FaceBeautyParam.INTENSITY_SMALL_HEAD_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
-        params.put(FaceBeautyParam.EYE_OUTTER_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
-        params.put(FaceBeautyParam.MOUTH_WIDTH_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
-        params.put(FaceBeautyParam.NOSE_ALAR_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         return params;
     }
 
@@ -596,18 +752,31 @@ public class FaceBeautySource {
         /*美型*/
         params.put(FaceBeautyParam.FACE_SHAPE_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_THINNING_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put("sub_back", new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put("key_sub", new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_LIP_POUT, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_LONG_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_CIRCLE_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_FACE_OVAL_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_V_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_V_EYE_TAIL_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_V_CHIN_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_NARROW_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_SHORT_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHEEK_SMALL_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.INTENSITY_CHEEKBONES_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.INTENSITY_LOW_JAW_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.INTENSITY_FACE_LIFT_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
+        params.put(FaceBeautyParam.INTENSITY_SMALL_HEAD_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.EYE_ENLARGING_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.EYE_CIRCLE_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.CHIN_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.EYE_PUPIL_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_NOSE_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.CHEEK_NOSE_BRIDGE_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.EYE_OUTTER_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.MOUTH_WIDTH_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
+        params.put(FaceBeautyParam.NOSE_ALAR_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.FOREHEAD_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.NOSE_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
         params.put(FaceBeautyParam.MOUTH_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
@@ -623,11 +792,6 @@ public class FaceBeautySource {
         params.put(FaceBeautyParam.INTENSITY_EYE_HEIGHT, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.INTENSITY_BROW_THICK, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         params.put(FaceBeautyParam.INTENSITY_LIP_THICK, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
-        params.put(FaceBeautyParam.INTENSITY_FACE_LIFT_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
-        params.put(FaceBeautyParam.INTENSITY_SMALL_HEAD_INTENSITY, new ModelAttributeData(0.0, 0.0, 0.0, 1.0));
-        params.put(FaceBeautyParam.EYE_OUTTER_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
-        params.put(FaceBeautyParam.MOUTH_WIDTH_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
-        params.put(FaceBeautyParam.NOSE_ALAR_INTENSITY, new ModelAttributeData(0.5, 0.5, 0.0, 1.0));
         return params;
     }
 

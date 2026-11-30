@@ -11,6 +11,7 @@ public class FaceBeautyBean {
     private int closeRes;//图片
     private int openRes;//图片
     private boolean canUseFunction = true;
+    private ButtonType buttonType = ButtonType.NORMAL_BUTTON;
 
     private String relevanceKey;//关联的名称标识
     private boolean showRadioButton = false;
@@ -33,6 +34,15 @@ public class FaceBeautyBean {
         this.closeRes = closeRes;
         this.openRes = openRes;
         this.canUseFunction = canUseFunction;
+    }
+
+    public FaceBeautyBean(String key, int desRes, int closeRes, int openRes, boolean canUseFunction, ButtonType type) {
+        this.key = key;
+        this.desRes = desRes;
+        this.closeRes = closeRes;
+        this.openRes = openRes;
+        this.canUseFunction = canUseFunction;
+        this.buttonType = type;
     }
 
     public FaceBeautyBean(String key, int desRes, int closeRes, int openRes, boolean canUseFunction, String relevanceKey, boolean showRadioButton, boolean enableRadioButton, int leftRadioButtonDesRes, int rightRadioButtonDesRes, int enableRadioButtonDesRes) {
@@ -135,5 +145,19 @@ public class FaceBeautyBean {
 
     public void setRelevanceKey(String relevanceKey) {
         this.relevanceKey = relevanceKey;
+    }
+
+    public ButtonType getButtonType() {
+        return buttonType;
+    }
+
+    public void setButtonType(ButtonType buttonType) {
+        this.buttonType = buttonType;
+    }
+
+    public enum ButtonType {
+        NORMAL_BUTTON,
+        BACK_BUTTON,
+        SUB_ITEM_BUTTON
     }
 }
