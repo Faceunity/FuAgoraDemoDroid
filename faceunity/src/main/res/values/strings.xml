@@ -39,7 +39,7 @@
     <string name="beauty_box_eye_enlarge">Eye enlarge</string>
     <string name="beauty_box_eye_circle">Eye round</string>
     <string name="beauty_box_intensity_eye_pupil">Eye Pupil</string>
-    <string name="beauty_box_cheek_thinning">Cheek thin</string>
+    <string name="beauty_box_cheek_thinning">Cheek thin ></string>
     <string name="beauty_box_cheek_v">V face</string>
     <string name="beauty_box_cheekbones">Cheekbone</string>
     <string name="beauty_box_lower_jaw">Jawbone</string>
@@ -118,5 +118,17 @@
     <string name="beauty_box_intensity_nose_alar">Nose Alar</string>
     <string name="beauty_box_intensity_eye_outter">Eye Outter</string>
     <string name="beautify_swan">Swan Neck</string>
+    <string name="beautify_right_angle">Right Angle</string>
+    <string name="beautify_slam_arm">Slim Arm</string>
+    <string name="beauty_box_cheek_long_face">Long face</string>
+    <string name="beauty_box_cheek_round_face">Round face</string>
+    <string name="beauty_box_cheek_round_face_oval">Round face oval</string>
+    <string name="beauty_box_face_lift">Face Lift</string>
+    <string name="beauty_box_intensity_nose_bridge">Nose Bridge</string>
+    <string name="beauty_box_intensity_nose_tips">Nose Tips</string>
+    <string name="beauty_box_intensity_mouth_width">Mouth Width</string>
+    <string name="beauty_box_cheek_lip_pout">Lip Pout</string>
+    <string name="back">back</string>
+    <string name="beauty_box_cheek_natural">Natural</string>
 
 </resources>

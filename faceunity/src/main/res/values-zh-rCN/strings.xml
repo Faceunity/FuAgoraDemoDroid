@@ -40,7 +40,7 @@
     <string name="beauty_box_eye_enlarge">大眼</string>
     <string name="beauty_box_eye_circle">圆眼</string>
     <string name="beauty_box_intensity_eye_pupil">瞳孔大小</string>
-    <string name="beauty_box_cheek_thinning">瘦脸</string>
+    <string name="beauty_box_cheek_thinning">瘦脸 ></string>
     <string name="beauty_box_cheek_v">V脸</string>
     <string name="beauty_box_cheek_narrow">窄脸</string>
     <string name="beauty_box_cheek_short">短脸</string>
@@ -118,5 +118,17 @@
     <string name="beauty_box_intensity_nose_alar">鼻翼</string>
     <string name="beauty_box_intensity_eye_outter">外眼角</string>
     <string name="beautify_swan">天鹅颈</string>
+    <string name="beautify_right_angle">直角肩</string>
+    <string name="beautify_slam_arm">瘦手臂</string>
+    <string name="beauty_box_cheek_long_face">长脸专用</string>
+    <string name="beauty_box_cheek_round_face">圆脸专用</string>
+    <string name="beauty_box_cheek_round_face_oval">鹅蛋脸专用</string>
+    <string name="beauty_box_face_lift">提拉</string>
+    <string name="beauty_box_intensity_nose_bridge">鼻梁</string>
+    <string name="beauty_box_intensity_nose_tips">鼻尖</string>
+    <string name="beauty_box_intensity_mouth_width">嘴宽</string>
+    <string name="beauty_box_cheek_lip_pout">嘟嘟唇</string>
+    <string name="back">返回</string>
+    <string name="beauty_box_cheek_natural">自然</string>
 
 </resources>
